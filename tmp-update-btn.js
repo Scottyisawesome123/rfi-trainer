@@ -1,0 +1,16 @@
+const fs = require('fs');
+const path = './src/data/ranges/gto-4bb-200bb.json';
+const data = JSON.parse(fs.readFileSync(path, 'utf8'));
+const pairs=['AA','KK','QQ','JJ','TT','99','88','77','66','55','44','33','22'];
+const suitedA=['AKs','AQs','AJs','ATs','A9s','A8s','A7s','A6s','A5s','A4s','A3s','A2s'];
+const suitedK=['KQs','KJs','KTs','K9s','K8s','K7s','K6s','K5s','K4s','K3s','K2s'];
+const suitedQ=['QJs','QTs','Q9s','Q8s','Q7s','Q6s','Q5s','Q4s','Q3s','Q2s'];
+const suitedJ=['JTs','J9s','J8s','J7s','J6s','J5s','J4s','J3s','J2s'];
+const suitedT=['T9s','T8s','T7s','T6s','T5s','T4s','T3s','T2s'];
+const suitConn=['98s','97s','96s','95s','94s','93s','92s','87s','86s','85s','84s','83s','82s','76s','75s','74s','73s','72s','65s','64s','63s','62s','54s','53s','52s','43s','42s','32s'];
+const offs=['AKo','AQo','AJo','ATo','A9o','A8o','A7o','A6o','A5o','A4o','A3o','A2o','KQo','KJo','KTo','K9o','K8o','K7o','K6o','QJo','QTo','Q9o','Q8o','Q7o','JTo','J9o','J8o','J7o','J6o','T9o','T8o','T7o','T6o','98o','97o','96o','87o','86o','85o','76o','75o','65o'];
+const btn = [...pairs,...suitedA,...suitedK,...suitedQ,...suitedJ,...suitedT,...suitConn,...offs];
+if (btn.length !== 133) throw new Error('expected 133 BTN entries, got ' + btn.length);
+data.BTN = btn;
+fs.writeFileSync(path, JSON.stringify(data, null, 2), 'utf8');
+console.log('BTN list updated, count=', btn.length);
